@@ -57,5 +57,26 @@ When you now enter the defined command you will be greeted by the following!
 # Predefined ContainerItems
 
 # Custom ContainerItem
+A detailed guide to this code will follow shortly!
+```java
+class ClickMeContainerItem extends ContainerItem {
+  @Override
+  public void onLoad() {
+    // Set displayName of ItemStack, for the personalized message we get the name of the Player via the Container reference.
+    displayName = "Hello " + container.getPlayer().getDisplayName();
+    // This ContainerItem should look like a Chest
+    material = Material.CHEST;
+    // Lore is the text below the item name. You can add more than one lines.
+    lore.add("Just click me!");
+  }
+  @Override
+  public void onClick(ContainerItemClickEvent event) {
+    // Get Player again via the Container reference and add a item to his/her inventory
+    container.getPlayer().getInventory().addItem(new ItemStack(Material.BAKED_POTATO));
+    // And send a message to the Player
+    container.getPlayer().sendMessage("Here you go!");
+  }
+}
+```
 
 
