@@ -71,9 +71,10 @@ class ClickMeContainerItem extends ContainerItem {
   }
   @Override
   public void onClick(ContainerItemClickEvent event) {
+    // onClick will be called when the player clicks on the ItemStack 
     // Get Player again via the Container reference and add a item to his/her inventory
     container.getPlayer().getInventory().addItem(new ItemStack(Material.BAKED_POTATO));
-    // And send a message to the Player
+    // And send a message to the player
     container.getPlayer().sendMessage("Here you go!");
   }
 }
