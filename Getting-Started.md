@@ -76,6 +76,9 @@ class ClickMeContainerItem extends ContainerItem {
     container.getPlayer().getInventory().addItem(new ItemStack(Material.BAKED_POTATO));
     // And send a message to the player
     container.getPlayer().sendMessage("Here you go!");
+    // To prevent that the player is able to move the ItemStack to his inventory, we need to cancell the event
+    // ContainerGUI does this for this but for the sake of this sample we will do this on ower own again
+    event.setCancelled(true);
   }
 }
 ```
