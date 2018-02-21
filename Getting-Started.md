@@ -55,6 +55,21 @@ When you now enter the defined command you will be greeted by the following!
 # onClose Event
 
 # Predefined ContainerItems
+ContainerGUI provides you with already made ContainerItems.
+
+## CloseContainerItem
+This item closes the current container when pressed. You can customize the appearance, name, lore and amount with the CustomerItem builder.
+```java
+last(new CloseContainerItem().type(Material.BARRIER).name("Close Menu").lore("Close the current Container"));
+```
+Sample code will add the close item at the end of the Inventory.
+
+## NavigateContainerItem
+When the user presses the item, he/her will be navigated to another Container. Use this as follows.
+```java
+put(new NavigationContainerItem(HelloWorldContainer.class).type(Material.CHEST).name("Hello World"));
+```
+As you can see, you need to specify a target class in the constructor of the item. The item then will create a new instance of this class when the user presses on the item. In the example, he will navigate to the HelloWorldContainer.
 
 # Custom ContainerItem
 A detailed guide to this code will follow shortly!
