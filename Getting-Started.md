@@ -32,7 +32,7 @@ class HelloWorldContainer extends Container {
 }
 ```
 
-Great job! As you can read from the code we define the name / title of the Inventory in the onLoad method. The onLoad method is called once and is responsible for loading ContainerItems and setting metadata like title and size of the Inventory. **Never** set metadata in the constructor, this will cause your Container to malfunction.
+Great job! As you can read from the code we define the name/title of the Inventory in the onLoad method. The onLoad method is called once and is responsible for loading ContainerItems and setting metadata like title and size of the Inventory. **Never** set metadata in the constructor, this will cause your Container to malfunction.
 
 Now all is left to do is to call our container. We do this simply by instantiate our created class. For test purposes, we will do this in the onCommand method of our test Plugin. Add the following method to your Main class (if you already created an onCommand method, adapt accordingly).
 
@@ -62,11 +62,11 @@ A detailed guide to this code will follow shortly!
 class ClickMeContainerItem extends ContainerItem {
   @Override
   public void onLoad() {
-    // Set displayName of ItemStack, for the personalized message we get the name of the Player via the Container reference.
+    // Set displayName of ItemStack, for the personalized message we get the name of the Player via the Container reference
     displayName = "Hello " + container.getPlayer().getDisplayName();
     // This ContainerItem should look like a Chest
     material = Material.CHEST;
-    // Lore is the text below the item name. You can add more than one lines.
+    // Lore is the text below the item name. You can add more than one lines
     lore.add("Just click me!");
   }
   @Override
